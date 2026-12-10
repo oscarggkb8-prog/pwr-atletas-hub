@@ -3,218 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Óscar · Power Basket (@pwr.basket)</title>
-  <meta name="description" content="+100 atletas ayudados con mejoras reales de rendimiento. Power Club, Servicio 1 a 1, Protocolo Rodilla Blindada y rutinas para atletas." />
+  <title>POWER BASKET · El Sitio de los Atletas</title>
+  <meta name="description" content="POWER BASKET (@pwr.basket). +100 atletas ayudados con mejoras reales de rendimiento. Power Club, Servicio 1 a 1, Protocolo Rodilla Blindada y rutinas." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F5F3;
+      --bg: #F6F6F4;
       --surface: #FFFFFF;
-      --ink: #111111;
-      --ink-soft: #52525B;
-      --ink-muted: #71717A;
-      --border: #E4E4E7;
-      --accent: #111111;
-      --lime: #A3E635;
-      --radius: 20px;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --ink: #111214;
+      --ink-soft: #4B4E54;
+      --ink-muted: #767A82;
+      --line: rgba(17, 18, 20, 0.09);
+      --lime: #B4F43D;
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding: 0 0 64px;
+      padding-bottom: 64px;
     }
 
-    h1, h2, h3, .display {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      letter-spacing: -0.025em;
-    }
-
-    .wrap {
+    .shell {
       max-width: 460px;
       margin: 0 auto;
-      padding: 0 14px;
     }
 
-    /* Editorial Full-Bleed Hero */
-    .hero-card {
-      background: var(--surface);
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      border: 1px solid var(--border);
-      border-top: none;
+    /* =========================================
+       FULL-BLEED HERO CON DEGRADADO NATURAL
+       ========================================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: #14181F;
     }
 
     @media (min-width: 500px) {
-      body { padding-top: 20px; }
-      .hero-card {
-        border-radius: 24px;
-        border-top: 1px solid var(--border);
+      body { padding-top: 24px; }
+      .hero {
+        border-top-left-radius: 28px;
+        border-top-right-radius: 28px;
       }
     }
 
-    .hero-cover {
-      position: relative;
-      height: 215px;
-      width: 100%;
-      overflow: hidden;
-      background: #18181B;
-    }
-
-    .hero-cover img {
+    .hero-bg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      display: block;
-      filter: contrast(1.04);
+      object-position: center 22%;
+      z-index: 0;
     }
 
-    .hero-cover::after {
+    /* Degradado superior sutil + degradado inferior orgánico que se funde con el fondo #F6F6F4 */
+    .hero::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 100%);
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(12, 15, 20, 0.56) 0%, rgba(12, 15, 20, 0.08) 32%, rgba(246, 246, 244, 0) 58%, rgba(246, 246, 244, 0.72) 82%, #F6F6F4 100%);
     }
 
-    .hero-body {
-      position: relative;
-      padding: 0 20px 22px;
-    }
-
-    .avatar-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-top: -42px;
-      margin-bottom: 14px;
+    .brand-bar {
       position: relative;
       z-index: 2;
+      padding: 24px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-      background: #18181B;
+    .brand-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .handle-pill {
-      font-size: 12px;
+    .brand-wordmark span {
+      color: var(--lime);
+    }
+
+    .brand-handle {
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--ink);
-      background: #F4F4F5;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(17, 18, 20, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .hero-title {
-      font-size: 25px;
-      font-weight: 700;
-      line-height: 1.12;
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 10px;
+    }
+
+    .hero-bottom h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .hero-sub {
-      font-size: 14px;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
-
-    /* Real Social Proof */
-    .proof-box {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    .proof-heading {
-      font-size: 13.5px;
+    .hero-proof-lead {
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 10px;
     }
 
-    .proof-list {
+    .proof-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       list-style: none;
     }
 
-    .proof-list li {
-      font-size: 12.5px;
+    .proof-pills li {
+      font-size: 12.8px;
       font-weight: 500;
-      color: #27272A;
-      background: #F4F4F5;
-      border: 1px solid #E4E4E7;
-      padding: 5px 10px;
-      border-radius: 8px;
+      color: #26292E;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
-    /* Standard Clean Card */
-    .card {
+    /* =========================================
+       CUERPO PRINCIPAL
+       ========================================= */
+    .content {
+      padding: 18px 16px 0;
+    }
+
+    .block {
       background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
     }
 
-    .eyebrow {
+    .kicker {
       display: block;
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--ink-muted);
       margin-bottom: 8px;
     }
 
-    .card h2 {
-      font-size: 20px;
+    .block h2 {
+      font-size: 21px;
       font-weight: 700;
-      line-height: 1.2;
-      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
       margin-bottom: 8px;
     }
 
-    .card p {
-      font-size: 14px;
+    .block p {
+      font-size: 14.2px;
       color: var(--ink-soft);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    /* VSL Player */
-    .vsl-box {
+    /* VSL */
+    .vsl-wrap {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #111111;
+      background: #111214;
       margin-bottom: 16px;
-      border: 1px solid var(--border);
     }
 
-    .vsl-box iframe {
+    .vsl-wrap iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -222,120 +211,112 @@
       border: 0;
     }
 
-    .check-list {
+    .clean-list {
       list-style: none;
       display: grid;
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 18px;
     }
 
-    .check-list li {
+    .clean-list li {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
+      gap: 10px;
+      font-size: 14px;
       font-weight: 500;
-      color: #27272A;
+      color: #26292E;
     }
 
-    .check-icon {
-      width: 16px;
-      height: 16px;
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
       flex-shrink: 0;
-      color: var(--ink);
     }
 
-    /* Buttons */
+    /* Botones */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-family: inherit;
       font-size: 14.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: opacity 0.15s ease, transform 0.12s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn:active { transform: scale(0.985); }
 
-    .btn-black {
-      background: #111111;
+    .btn-dark {
+      background: #111214;
       color: #FFFFFF;
     }
 
-    .btn-black:hover { opacity: 0.92; }
-
     .btn-white {
       background: #FFFFFF;
-      color: #111111;
+      color: #111214;
     }
 
-    .btn-white:hover { opacity: 0.94; }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: #111111;
-      border-color: var(--border);
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
     }
 
-    .btn-outline:hover { background: #FAFAFA; }
-
-    .sub-links {
+    .dual-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
-    .sub-link {
+    .mini-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 11px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: #F4F4F2;
+      color: #26292E;
+      font-size: 13px;
       font-weight: 600;
-      color: #27272A;
-      background: #F4F4F5;
-      border: 1px solid var(--border);
       text-decoration: none;
-      transition: background 0.15s ease;
+      border: 1px solid var(--line);
     }
 
-    .sub-link:hover { background: #EBEBEF; }
-
-    /* Expandable WhatsApp Panel */
-    .wa-panel {
+    /* Desplegable WhatsApp */
+    .wa-drawer {
       display: none;
       margin-top: 12px;
       padding: 16px;
-      border-radius: 14px;
-      background: #FAFAFA;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #F6F6F4;
+      border: 1px solid var(--line);
     }
 
-    .wa-panel.open { display: block; }
+    .wa-drawer.open { display: block; }
 
-    .wa-panel label {
+    .wa-drawer label {
       display: block;
       font-size: 12px;
       font-weight: 600;
-      color: #3F3F46;
+      color: var(--ink-soft);
       margin-bottom: 5px;
     }
 
-    .wa-panel input, .wa-panel select {
+    .wa-drawer input, .wa-drawer select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #D4D4D8;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(17, 18, 20, 0.14);
       background: #FFFFFF;
       font-family: inherit;
       font-size: 14px;
@@ -343,170 +324,129 @@
       margin-bottom: 10px;
     }
 
-    /* Editorial Dark 1-on-1 Card with Real Court Photo */
-    .card-1on1 {
+    /* =========================================
+       TARJETAS FOTOGRÁFICAS INMERSIVAS (DEGRADADO NATURAL)
+       ========================================= */
+    .photo-card {
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      margin-bottom: 14px;
-      background: #111111;
+      margin-bottom: 16px;
+      background: #111214;
       color: #FFFFFF;
-      border: 1px solid #27272A;
-      box-shadow: var(--shadow);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
     }
 
-    .card-1on1-media {
-      position: relative;
-      height: 155px;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .card-1on1-media img {
+    .photo-card img.bg-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 40%;
-      display: block;
-      filter: brightness(0.86) contrast(1.06);
+      z-index: 0;
     }
 
-    .card-1on1-media::after {
+    .photo-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(17,17,17,0.05) 0%, #111111 100%);
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(12, 14, 18, 0.06) 0%, rgba(12, 14, 18, 0.25) 38%, rgba(12, 14, 18, 0.88) 68%, rgba(12, 14, 18, 0.98) 100%);
     }
 
-    .card-1on1-body {
-      padding: 4px 20px 22px;
+    .photo-card-inner {
       position: relative;
       z-index: 2;
+      padding: 125px 20px 20px;
     }
 
-    .card-1on1 .eyebrow { color: var(--lime); }
-    .card-1on1 h2 { font-size: 20px; color: #FFFFFF; margin-bottom: 8px; }
-    .card-1on1 p { font-size: 13.8px; color: #D4D4D8; margin-bottom: 16px; }
+    .photo-card .kicker {
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
 
-    /* Photo-led Resource Cards */
-    .section-label {
-      font-size: 11.5px;
+    .photo-card h2 {
+      font-size: 22px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin: 22px 4px 10px;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: #FFFFFF;
+      margin-bottom: 7px;
     }
 
-    .offer-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+    .photo-card p {
+      font-size: 13.8px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 16px;
     }
 
-    .offer-top {
-      display: flex;
-      gap: 14px;
-      padding: 16px;
-      align-items: center;
-    }
-
-    .offer-thumb {
-      width: 74px;
-      height: 74px;
-      border-radius: 14px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: #18181B;
-    }
-
-    .offer-info h3 {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .offer-info p {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
-    .offer-links {
-      border-top: 1px solid var(--border);
+    /* Lista de enlaces translúcidos sobre foto degradada */
+    .glass-links {
       display: grid;
+      gap: 8px;
     }
 
-    .row-link {
+    .glass-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
       text-decoration: none;
-      color: var(--ink);
-      font-size: 13.8px;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
       font-weight: 600;
       transition: background 0.15s ease;
     }
 
-    .row-link + .row-link {
-      border-top: 1px solid var(--border);
+    .glass-link:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    .row-link:hover { background: #FAFAFA; }
-
-    .row-link small {
+    .glass-link small {
       display: block;
       font-size: 12px;
       font-weight: 400;
-      color: var(--ink-muted);
-      margin-top: 1px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
     }
 
-    .arrow {
-      color: var(--ink-muted);
-      flex-shrink: 0;
-      margin-left: 10px;
-    }
-
-    /* YouTube Minimal List */
-    .yt-list {
+    /* YouTube */
+    .yt-stack {
       display: grid;
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .yt-item {
+    .yt-row {
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
       color: var(--ink);
       padding: 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #FAFAFA;
-      transition: background 0.15s ease;
+      border-radius: 14px;
+      background: #F6F6F4;
+      border: 1px solid var(--line);
     }
 
-    .yt-item:hover { background: #F4F4F5; }
-
-    .yt-thumb {
-      width: 92px;
-      height: 54px;
-      border-radius: 8px;
+    .yt-row img {
+      width: 96px;
+      height: 56px;
+      border-radius: 9px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #18181B;
     }
 
-    .yt-title {
-      font-size: 13px;
+    .yt-row span {
+      font-size: 13.3px;
       font-weight: 600;
       line-height: 1.3;
       padding-right: 6px;
@@ -516,197 +456,181 @@
       text-align: center;
       font-size: 12px;
       color: var(--ink-muted);
-      margin-top: 26px;
+      margin-top: 22px;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <main class="shell">
 
-    <!-- HERO EDITORIAL CON FOTOS REALES -->
-    <header class="hero-card">
-      <div class="hero-cover">
-        <img src="img/hero_sentadilla.jpg" alt="Óscar entrenando fuerza en el gimnasio" />
+    <!-- HERO FULL-BLEED: POWER BASKET + FOTO VOLANDO DEGRADADA AL FONDO -->
+    <header class="hero">
+      <img class="hero-bg" src="img/v4_mate_vuelo.jpg" alt="Óscar saltando hacia el aro" />
+
+      <div class="brand-bar">
+        <div class="brand-wordmark">POWER<span>.</span>BASKET</div>
+        <span class="brand-handle">@pwr.basket</span>
       </div>
-      <div class="hero-body">
-        <div class="avatar-row">
-          <img class="avatar" src="img/oscar_portrait.jpg" alt="Óscar Power Basket" />
-          <span class="handle-pill">@pwr.basket</span>
-        </div>
-        <h1 class="hero-title">El Sitio de los Atletas</h1>
-        <p class="hero-sub">Preparación física real para rendir mejor en pista, ganar explosividad y entrenar sin dolor.</p>
 
-        <div class="proof-box">
-          <div class="proof-heading">+100 atletas ayudados con mejoras de rendimiento</div>
-          <ul class="proof-list">
-            <li>+ Salto y velocidad</li>
-            <li>- Dolor</li>
-            <li>+ Explosividad</li>
-            <li>+ Ganar fuerza real</li>
-            <li>Se sienten mejor</li>
-          </ul>
-        </div>
+      <div class="hero-bottom">
+        <h1>El Sitio de los Atletas</h1>
+        <div class="hero-proof-lead">+100 atletas ayudados con mejoras de rendimiento</div>
+        <ul class="proof-pills">
+          <li>+ Salto y velocidad</li>
+          <li>- Dolor</li>
+          <li>+ Explosividad</li>
+          <li>+ Ganar fuerza real</li>
+          <li>Se sienten mejor</li>
+        </ul>
       </div>
     </header>
 
-    <!-- BLOQUE 1: POWER CLUB (COMUNIDAD SKOOL) -->
-    <section class="card">
-      <span class="eyebrow">Comunidad · Power Club</span>
-      <h2>Si tu objetivo es saltar más, rendir mejor, ser más explosivo y estar sano, este es tu sitio.</h2>
-      <p>Mira este vídeo de 3 minutos para ver exactamente cómo trabajamos dentro de la comunidad.</p>
+    <div class="content">
 
-      <div class="vsl-box">
-        <iframe
-          src="https://www.youtube.com/embed/0w4LGkIh904?rel=0&modestbranding=1"
-          title="Presentación Power Club"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <!-- BLOQUE 1: POWER CLUB (COMUNIDAD SKOOL + VSL REAL) -->
+      <section class="block">
+        <span class="kicker">Comunidad · Power Club</span>
+        <h2>Si tu objetivo es saltar más, rendir mejor, ser más explosivo y estar sano, este es tu sitio.</h2>
+        <p>Mira este vídeo de 3 minutos donde te enseño cómo funciona la comunidad por dentro.</p>
 
-      <ul class="check-list">
-        <li>
-          <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Entrenamientos de todo el año estructurados por fases
-        </li>
-        <li>
-          <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Clases en directo y resolución de dudas
-        </li>
-        <li>
-          <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Toda la documentación, guías y método paso a paso
-        </li>
-      </ul>
+        <div class="vsl-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/0w4LGkIh904?rel=0&modestbranding=1"
+            title="Presentación Power Club"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
 
-      <button type="button" class="btn btn-black" id="toggleWaBtn">
-        Quiero más información
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+        <ul class="clean-list">
+          <li><span class="dot"></span>Entrenamientos de todo el año paso a paso</li>
+          <li><span class="dot"></span>Clases en directo y resolución de dudas</li>
+          <li><span class="dot"></span>Toda la documentación y guías del método</li>
+        </ul>
 
-      <div class="wa-panel" id="waPanel">
-        <label for="athleteName">Tu nombre</label>
-        <input type="text" id="athleteName" placeholder="Ej: Carlos" />
-        <label for="athleteGoal">¿Cuál es tu objetivo principal?</label>
-        <select id="athleteGoal">
-          <option value="Saltar más y ser más explosivo">Saltar más y ser más explosivo</option>
-          <option value="Quitar dolor de rodilla y estar sano">Quitar dolor de rodilla y estar sano</option>
-          <option value="Rendir mejor y ganar fuerza real">Rendir mejor y ganar fuerza real</option>
-          <option value="Entrar en la comunidad Power Club">Entrar en la comunidad Power Club</option>
-        </select>
-        <button type="button" class="btn btn-black" id="sendWaBtn">
-          Abrir WhatsApp con Óscar
-        </button>
-      </div>
-
-      <div class="sub-links">
-        <a class="sub-link" href="https://www.skool.com/despierta-tu-version-pwr-7663/about" target="_blank" rel="noopener">Ver Power Club</a>
-        <a class="sub-link" href="https://chat.whatsapp.com/HZD9oXUQ1trL11y6092lDL" target="_blank" rel="noopener">Grupo WhatsApp</a>
-      </div>
-    </section>
-
-    <!-- BLOQUE 2: SERVICIO 1 A 1 CON FOTO REAL EN PISTA -->
-    <section class="card-1on1">
-      <div class="card-1on1-media">
-        <img src="img/action_pista.jpg" alt="Óscar en pista de baloncesto" />
-      </div>
-      <div class="card-1on1-body">
-        <span class="eyebrow">Entrenamiento personalizado</span>
-        <h2>Quiero servicio 1 a 1 para mejorar mi rendimiento</h2>
-        <p>Planificación individual adaptada a tus partidos, tu calendario y tus objetivos. Seguimiento directo conmigo semana a semana.</p>
-        <a class="btn btn-white" href="https://wa.me/34698426977?text=Hola%20%C3%93scar%2C%20vengo%20de%20Instagram%20y%20quiero%20informaci%C3%B3n%20sobre%20el%20servicio%201%20a%201%20para%20mejorar%20mi%20rendimiento." target="_blank" rel="noopener">
-          Solicitar plaza 1 a 1 por WhatsApp
+        <button type="button" class="btn btn-dark" id="toggleWaBtn">
+          Quiero más información
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
+        </button>
 
-    <div class="section-label">Programas específicos</div>
-
-    <!-- BLOQUE 3: DOLOR DE RODILLAS -->
-    <section class="offer-card">
-      <div class="offer-top">
-        <img class="offer-thumb" src="img/rodilla_pack.jpg" alt="Protocolo Rodilla de Acero" />
-        <div class="offer-info">
-          <h3>¿Me duelen las rodillas?</h3>
-          <p>Recupera tu rodilla y vuelve a saltar sin molestias ni miedo.</p>
+        <div class="wa-drawer" id="waPanel">
+          <label for="athleteName">Tu nombre</label>
+          <input type="text" id="athleteName" placeholder="Ej: Carlos" />
+          <label for="athleteGoal">¿Qué quieres mejorar ahora mismo?</label>
+          <select id="athleteGoal">
+            <option value="Saltar más y ser más explosivo">Saltar más y ser más explosivo</option>
+            <option value="Quitar dolor de rodilla y estar sano">Quitar dolor de rodilla y estar sano</option>
+            <option value="Rendir mejor y ganar fuerza real">Rendir mejor y ganar fuerza real</option>
+            <option value="Entrar en la comunidad Power Club">Entrar en la comunidad Power Club</option>
+          </select>
+          <button type="button" class="btn btn-dark" id="sendWaBtn">
+            Escribir a Óscar por WhatsApp
+          </button>
         </div>
-      </div>
-      <div class="offer-links">
-        <a class="row-link" href="https://go.hotmart.com/L108698519E" target="_blank" rel="noopener">
-          <span>
-            Protocolo Rodilla Blindada (Pack 3 Fases)
-            <small>Del dolor agudo a volver a competir al 100%</small>
-          </span>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="row-link" href="https://go.hotmart.com/B108698289G" target="_blank" rel="noopener">
-          <span>
-            Fase 1: Apaga el dolor
-            <small>Empieza hoy con isométricos y control de carga</small>
-          </span>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
 
-    <!-- BLOQUE 4: RUTINAS DE ENTRENAMIENTO CON FOTO REAL PLIO -->
-    <section class="offer-card">
-      <div class="offer-top">
-        <img class="offer-thumb" src="img/action_plio.jpg" alt="Óscar haciendo pliometría" />
-        <div class="offer-info">
-          <h3>Quiero rutinas de entrenamiento</h3>
-          <p>Planes listos para aplicar en el gimnasio y notar transferencia en pista.</p>
+        <div class="dual-row">
+          <a class="mini-btn" href="https://www.skool.com/despierta-tu-version-pwr-7663/about" target="_blank" rel="noopener">Ver Power Club</a>
+          <a class="mini-btn" href="https://chat.whatsapp.com/HZD9oXUQ1trL11y6092lDL" target="_blank" rel="noopener">Grupo WhatsApp</a>
         </div>
-      </div>
-      <div class="offer-links">
-        <a class="row-link" href="https://go.hotmart.com/U106371495W" target="_blank" rel="noopener">
-          <span>
-            Programa 60 Días
-            <small>Salto vertical, explosividad y fuerza aplicable</small>
-          </span>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="row-link" href="https://go.hotmart.com/S108698334S" target="_blank" rel="noopener">
-          <span>
-            Cómo entrena un atleta
-            <small>Bases de fuerza, pliometría y estructura semanal</small>
-          </span>
-          <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
+      </section>
 
-    <!-- BLOQUE 5: YOUTUBE -->
-    <section class="card">
-      <span class="eyebrow">YouTube · Contenido gratuito</span>
-      <h2>Guías completas en vídeo</h2>
-      <p>Aprende el porqué detrás de cada ejercicio con nuestras guías largas en YouTube.</p>
+      <!-- BLOQUE 2: SERVICIO 1 A 1 (FOTO PESO MUERTO PWR DEGRADADA) -->
+      <section class="photo-card">
+        <img class="bg-img" src="img/v4_peso_muerto.jpg" alt="Óscar entrenando fuerza" style="object-position: center 22%;" />
+        <div class="photo-card-inner">
+          <span class="kicker">Entrenamiento 1 a 1</span>
+          <h2>Quiero servicio 1 a 1 para mejorar mi rendimiento</h2>
+          <p>Planificación individual adaptada a tu temporada, tus partidos y tu físico. Seguimiento directo conmigo.</p>
+          <a class="btn btn-white" href="https://wa.me/34698426977?text=Hola%20%C3%93scar%2C%20vengo%20de%20Instagram%20y%20quiero%20informaci%C3%B3n%20sobre%20el%20servicio%201%20a%201%20para%20mejorar%20mi%20rendimiento." target="_blank" rel="noopener">
+            Hablar por WhatsApp
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
 
-      <div class="yt-list">
-        <a class="yt-item" href="https://www.youtube.com/watch?v=xsdLG02OxVI" target="_blank" rel="noopener">
-          <img class="yt-thumb" src="https://i.ytimg.com/vi/xsdLG02OxVI/hqdefault.jpg" alt="Guía de Pliometría" />
-          <span class="yt-title">Guía definitiva de Pliometría de 0 a 100</span>
+      <!-- BLOQUE 3: DOLOR DE RODILLAS (FOTO ISOMÉTRICO DEGRADADA) -->
+      <section class="photo-card">
+        <img class="bg-img" src="img/v4_isometrico.jpg" alt="Trabajo isométrico para rodillas" style="object-position: center 30%;" />
+        <div class="photo-card-inner">
+          <span class="kicker">Salud articular</span>
+          <h2>¿Me duelen las rodillas?</h2>
+          <p>Deja atrás las molestias y vuelve a saltar y frenar con confianza.</p>
+          <div class="glass-links">
+            <a class="glass-link" href="https://go.hotmart.com/L108698519E" target="_blank" rel="noopener">
+              <span>
+                Protocolo Rodilla Blindada (3 Fases)
+                <small>Sistema completo para volver a pista al 100%</small>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="glass-link" href="https://go.hotmart.com/B108698289G" target="_blank" rel="noopener">
+              <span>
+                Fase 1: Apaga el dolor
+                <small>Empieza hoy con isométricos y gestión de carga</small>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE 4: RUTINAS DE ENTRENAMIENTO (FOTO DROP JUMP DEGRADADA) -->
+      <section class="photo-card">
+        <img class="bg-img" src="img/v4_drop_jump.jpg" alt="Pliometría y salto vertical" style="object-position: center 22%;" />
+        <div class="photo-card-inner">
+          <span class="kicker">Programas y rutinas</span>
+          <h2>Quiero rutinas de entrenamiento</h2>
+          <p>Planes probados para ganar fuerza aplicable, salto y explosividad en pista.</p>
+          <div class="glass-links">
+            <a class="glass-link" href="https://go.hotmart.com/U106371495W" target="_blank" rel="noopener">
+              <span>
+                Programa 60 Días
+                <small>Enfocado en salto vertical y potencia</small>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="glass-link" href="https://go.hotmart.com/S108698334S" target="_blank" rel="noopener">
+              <span>
+                Cómo entrena un atleta
+                <small>Estructura real de fuerza y pliometría</small>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE 5: YOUTUBE -->
+      <section class="block">
+        <span class="kicker">YouTube · Guías gratuitas</span>
+        <h2>Aprende gratis en el canal</h2>
+        <p>Vídeos largos sin relleno sobre pliometría, fuerza y rodillas.</p>
+
+        <div class="yt-stack">
+          <a class="yt-row" href="https://www.youtube.com/watch?v=xsdLG02OxVI" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/xsdLG02OxVI/hqdefault.jpg" alt="Guía de Pliometría" />
+            <span>Guía definitiva de Pliometría de 0 a 100</span>
+          </a>
+          <a class="yt-row" href="https://www.youtube.com/watch?v=_jA3OXy3voU" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/_jA3OXy3voU/hqdefault.jpg" alt="Blindar tus rodillas" />
+            <span>Cómo blindar tus rodillas en 3 fases</span>
+          </a>
+          <a class="yt-row" href="https://www.youtube.com/watch?v=ZMiPORUAkCw" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/ZMiPORUAkCw/hqdefault.jpg" alt="10 ajustes en el gym" />
+            <span>10 ajustes en el gimnasio que cambian todo</span>
+          </a>
+        </div>
+
+        <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCDXs0JCE4mfX8iAUujxu3ng" target="_blank" rel="noopener">
+          Ver todo el canal (@pwr.basket)
         </a>
-        <a class="yt-item" href="https://www.youtube.com/watch?v=_jA3OXy3voU" target="_blank" rel="noopener">
-          <img class="yt-thumb" src="https://i.ytimg.com/vi/_jA3OXy3voU/hqdefault.jpg" alt="Cómo blindar tus rodillas" />
-          <span class="yt-title">Cómo blindar tus rodillas en 3 fases</span>
-        </a>
-        <a class="yt-item" href="https://www.youtube.com/watch?v=ZMiPORUAkCw" target="_blank" rel="noopener">
-          <img class="yt-thumb" src="https://i.ytimg.com/vi/ZMiPORUAkCw/hqdefault.jpg" alt="10 ajustes en el gimnasio" />
-          <span class="yt-title">10 ajustes en el gimnasio que cambian todo</span>
-        </a>
-      </div>
+      </section>
 
-      <a class="btn btn-outline" href="https://www.youtube.com/channel/UCDXs0JCE4mfX8iAUujxu3ng" target="_blank" rel="noopener">
-        Ir al canal de YouTube (@pwr.basket)
-      </a>
-    </section>
+      <footer>
+        POWER BASKET · @pwr.basket
+      </footer>
 
-    <footer>
-      Power Basket · @pwr.basket
-    </footer>
-
+    </div>
   </main>
 
   <script>
